@@ -1,0 +1,8 @@
+{
+  "repair_type": "RESTORE_CANCELLATION_GUARD",
+  "repair_method": "Allowlisted controller repair",
+  "changed": true,
+  "before": "if False:",
+  "after": "if reservation.status == \"cancelled\":",
+  "note": "The LLM proposal was reviewed; arbitrary model-generated code was not applied."
+}

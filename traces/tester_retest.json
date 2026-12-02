@@ -1,0 +1,70 @@
+{
+  "agent": "TesterAgent",
+  "status": "PASSED",
+  "total_checks": 6,
+  "passed_checks": 6,
+  "findings": [],
+  "trace": [
+    {
+      "time": "2026-12-02T22:45:40.183751",
+      "action": "Check initial inventory",
+      "expected": 5,
+      "observed": 5,
+      "passed": true
+    },
+    {
+      "time": "2026-12-02T22:45:40.187013",
+      "action": "Reserve 2 units",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "time": "2026-12-02T22:45:40.189754",
+      "action": "Cancel reservation once",
+      "expected": 5,
+      "observed": 5,
+      "passed": true
+    },
+    {
+      "time": "2026-12-02T22:45:40.191717",
+      "action": "Cancel same reservation twice",
+      "expected": {
+        "status": 409,
+        "inventory": 5
+      },
+      "observed": {
+        "status": 409,
+        "inventory": 5
+      },
+      "passed": true
+    },
+    {
+      "time": "2026-12-02T22:45:40.193488",
+      "action": "Reject zero quantity",
+      "expected": {
+        "status": 422,
+        "inventory": 5
+      },
+      "observed": {
+        "status": 422,
+        "inventory": 5
+      },
+      "passed": true
+    },
+    {
+      "time": "2026-12-02T22:45:40.195304",
+      "action": "Reject over-capacity reservation",
+      "expected": {
+        "status": 400,
+        "inventory": 5
+      },
+      "observed": {
+        "status": 400,
+        "inventory": 5
+      },
+      "passed": true
+    }
+  ],
+  "error": null
+}
